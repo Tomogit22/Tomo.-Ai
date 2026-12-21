@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tomo-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ACCESS_CODE
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
