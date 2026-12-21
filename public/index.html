@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>TOMO AI — Your World of Intelligence</title>
+<meta name="description" content="TOMO AI — Your World of Intelligence">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<!-- Kirish oynasi -->
+<section id="login" class="login hidden">
+  <form id="loginForm" class="glass login-card" autocomplete="off">
+    <img src="/favicon.svg" class="logo-big" alt="TOMO AI">
+    <h1 class="grad">TOMO AI</h1>
+    <p class="muted" data-i18n="slogan">Your World of Intelligence</p>
+    <label class="field">
+      <span data-i18n="codeLabel">Maxfiy kod</span>
+      <div class="pw">
+        <input id="codeInput" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button type="button" id="togglePw" class="icon-btn" aria-label="Show">👁</button>
+      </div>
+    </label>
+    <p id="loginErr" class="err" role="alert"></p>
+    <button class="btn primary wide" id="loginBtn" type="submit" data-i18n="login">Kirish</button>
+    <div class="login-tools">
+      <select id="loginLang" class="select" aria-label="Language"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select>
+    </div>
+  </form>
+</section>
+
+<!-- Asosiy ilova -->
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar glass">
+    <div class="side-head">
+      <div class="brand"><img src="/favicon.svg" alt=""><b class="grad">TOMO AI</b></div>
+      <button class="icon-btn only-mobile" id="closeSide" aria-label="Close">✕</button>
+    </div>
+    <button class="btn primary wide" id="newChat"><span>＋</span> <span data-i18n="newChat">Yangi chat</span></button>
+    <div id="chatList" class="chat-list"></div>
+    <div class="side-foot">
+      <div class="row">
+        <button class="btn ghost" id="themeBtn" title="Theme">🌓</button>
+        <select id="uiLang" class="select" aria-label="Language"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="btn ghost" id="logoutBtn" data-i18n="logout">Chiqish</button>
+      </div>
+      <div class="voice-pick row">
+        <span class="muted small" data-i18n="voiceName">Ovoz</span>
+        <select id="voiceSel" class="select">
+          <option value="nova">Nova</option><option value="alloy">Alloy</option><option value="coral">Coral</option>
+          <option value="sage">Sage</option><option value="shimmer">Shimmer</option><option value="echo">Echo</option>
+          <option value="onyx">Onyx</option><option value="fable">Fable</option><option value="ash">Ash</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim hidden"></div>
+
+  <main class="main">
+    <header class="top glass">
+      <button class="icon-btn only-mobile" id="openSide" aria-label="Menu">☰</button>
+      <nav class="tabs" id="modeTabs" role="tablist">
+        <button class="tab active" data-mode="chat" role="tab">💬 <span data-i18n="mChat">Chat</span></button>
+        <button class="tab" data-mode="image" role="tab">🎨 <span data-i18n="mImage">Rasm</span></button>
+        <button class="tab" data-mode="writer" role="tab">✍️ <span data-i18n="mWriter">Writer</span></button>
+        <button class="tab" data-mode="coding" role="tab">💻 <span data-i18n="mCoding">Coding</span></button>
+      </nav>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <footer class="composer-wrap">
+      <button id="toBottom" class="to-bottom hidden" aria-label="Down">↓</button>
+      <div id="modeOpts" class="mode-opts"></div>
+      <div id="attachBar" class="attach-bar"></div>
+      <div class="composer glass">
+        <button class="icon-btn" id="attachBtn" title="Fayl">📎</button>
+        <input type="file" id="fileInput" class="hidden" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.java,.c,.cpp,.cs,.go,.php,.rb,.sql,.xml,.yml,.yaml,.log">
+        <textarea id="input" rows="1" maxlength="30000" placeholder="..." enterkeyhint="send"></textarea>
+        <button class="icon-btn toggle" id="searchBtn" title="Internet">🌐</button>
+        <button class="icon-btn" id="micBtn" title="Mikrofon">🎤</button>
+        <button class="icon-btn" id="voiceBtn" title="Ovozli suhbat">🎧</button>
+        <button class="send" id="sendBtn" aria-label="Send">➤</button>
+      </div>
+      <p class="hint" data-i18n="disclaimer">TOMO AI xato qilishi mumkin. Muhim ma'lumotlarni tekshiring.</p>
+    </footer>
+  </main>
+</div>
+
+<!-- Ovozli suhbat -->
+<section id="voiceOv" class="voice-ov hidden">
+  <button class="icon-btn close" id="voiceClose" aria-label="Close">✕</button>
+  <div id="orb" class="big-orb"><span></span></div>
+  <p id="voiceState" class="voice-state"></p>
+  <p id="voiceText" class="voice-text"></p>
+  <button class="btn primary" id="voiceTalk" data-i18n="vTap">Gapirish</button>
+</section>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/js/i18n.js"></script>
+<script src="/js/markdown.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/voice.js"></script>
+</body>
+</html>
